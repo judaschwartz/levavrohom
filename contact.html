@@ -115,11 +115,14 @@
           method: "POST",
           mode: "no-cors",
           body: new URLSearchParams(new FormData(e.target)),
-        }).catch(function () {
-          console.log("Submission request failed");
-        });
-        alert("Your comment has been received");
-        e.target.reset();
+        })
+          .then(function () {
+            alert("Your comment has been received");
+            e.target.reset();
+          })
+          .catch(function () {
+            alert("Sorry, your message could not be sent. Please try again or email info@levavrohom.org.");
+          });
       });
     </script>
   </body>
