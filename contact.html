@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Contact - Lev Avrohom</title>
     <meta name="description" content="Contact Lev Avrohom with questions, donations, memberships, or general inquiries." />
-    <link rel="icon" href="https://raw.githubusercontent.com/judaschwartz/levavrohom/gh-pages/uploads/favicon.ico" />
+    <link rel="icon" href="uploads/favicon.ico" />
     <link rel="stylesheet" href="files/main_style.css" />
   </head>
   <body>
@@ -108,26 +108,18 @@
       </div>
     </div>
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
-      $(document).ready(function () {
-        $("#contactForm").submit(function (e) {
-          var url_sheet =
-            "https://docs.google.com/forms/d/1PQy0dwVoBJt42IvZiJk5ps5DbhOEuB5chpsA_v5fmLk/formResponse";
-          $.ajax({
-            type: "POST",
-            url: url_sheet,
-            data: $("#contactForm").serialize(),
-            success: function () {
-              console.log("Your comment has been received");
-            },
-            error: function () {
-              console.log("Submission request failed");
-            },
-          });
-          alert("Your comment has been received");
-          e.preventDefault();
+      document.getElementById("contactForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        fetch("https://docs.google.com/forms/d/1PQy0dwVoBJt42IvZiJk5ps5DbhOEuB5chpsA_v5fmLk/formResponse", {
+          method: "POST",
+          mode: "no-cors",
+          body: new URLSearchParams(new FormData(e.target)),
+        }).catch(function () {
+          console.log("Submission request failed");
         });
+        alert("Your comment has been received");
+        e.target.reset();
       });
     </script>
   </body>
